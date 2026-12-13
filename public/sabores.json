@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nombre": "Mora",
+    "precio": 1.50,
+    "imagen": "mora.jpg",
+    "descripcion": "Mora andina fresca de textura cremosa y equilibrio agridulce.",
+    "categoria": "Frutal"
+  },
+  {
+    "id": 2,
+    "nombre": "Coco",
+    "precio": 1.75,
+    "imagen": "coco.jpg",
+    "descripcion": "Leche de coco costeño con virutas de coco tostado artesanal.",
+    "categoria": "Tropical"
+  },
+  {
+    "id": 3,
+    "nombre": "Chocolate",
+    "precio": 2.00,
+    "imagen": "chocolate.jpg",
+    "descripcion": "Cacao fino de aroma ecuatoriano al 70% con lascas de chocolate.",
+    "categoria": "Clásico"
+  },
+  {
+    "id": 4,
+    "nombre": "Maracuyá",
+    "precio": 1.60,
+    "imagen": "maracuya.jpg",
+    "descripcion": "Sorbete refrescante de maracuyá natural con reducción de pulpa.",
+    "categoria": "Tropical"
+  },
+  {
+    "id": 5,
+    "nombre": "Fresa",
+    "precio": 1.80,
+    "imagen": "fresa.jpg",
+    "descripcion": "Crema batida con fresas maduras maceradas en almíbar ligero.",
+    "categoria": "Frutal"
+  },
+  {
+    "id": 6,
+    "nombre": "Vainilla",
+    "precio": 1.50,
+    "imagen": "vainilla.jpg",
+    "descripcion": "Vaina de vainilla natural infusionada lentamente en crema fresca.",
+    "categoria": "Clásico"
+  }
+]
