@@ -1,0 +1,33 @@
+<header class="encabezado">
+  <div class="container encabezado-contenido">
+    <a class="marca" routerLink="/">
+      <span class="marca-icono" aria-hidden="true">🍨</span>
+      <span class="marca-texto">
+        <strong>Heladería Malecón</strong>
+        <small>Artesanal · Guayaquil</small>
+      </span>
+    </a>
+
+    <nav class="navegacion" aria-label="Navegación principal">
+      <a
+        routerLink="/"
+        routerLinkActive="activo"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-enlace"
+      >
+        Inicio
+      </a>
+      <a routerLink="/carta" routerLinkActive="activo" class="nav-enlace">
+        Carta
+      </a>
+      <a routerLink="/pedido" routerLinkActive="activo" class="nav-enlace nav-pedido">
+        <span>Pedido</span>
+        @if (carrito.cantidadTotal() > 0) {
+          <span class="badge" aria-label="Productos en el carrito">
+            {{ carrito.cantidadTotal() }}
+          </span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>
