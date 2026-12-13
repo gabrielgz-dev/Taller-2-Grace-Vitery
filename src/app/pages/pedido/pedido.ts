@@ -1,4 +1,3 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -6,17 +5,18 @@ import { Carrito } from '../../components/carrito/carrito';
 import { PedidoConfirmado } from '../../models/sabor.model';
 import { CarritoService } from '../../services/carrito.service';
 
+// Página Pedido (/pedido): carrito y formulario controlado con validación
 @Component({
   selector: 'app-pedido',
-  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, RouterLink, Carrito],
+  imports: [ReactiveFormsModule, RouterLink, Carrito],
   templateUrl: './pedido.html',
   styleUrl: './pedido.css',
 })
 export class Pedido {
-  private readonly fb = inject(FormBuilder);
-  protected readonly carrito = inject(CarritoService);
+  private readonly constructorFormulario = inject(FormBuilder);
+  carrito = inject(CarritoService);
 
-  protected readonly formulario = this.fb.nonNullable.group({
+  formulario = this.constructorFormulario.nonNullable.group({
     nombre: [
       '',
       [
@@ -34,18 +34,18 @@ export class Pedido {
     ],
   });
 
-  protected readonly pedidoConfirmado = signal<PedidoConfirmado | null>(null);
-  protected readonly errorCarritoVacio = signal<boolean>(false);
+  pedidoConfirmado = signal<PedidoConfirmado | null>(null);
+  errorCarritoVacio = signal<boolean>(false);
 
-  protected get nombreControl() {
+  get campoNombre() {
     return this.formulario.controls.nombre;
   }
 
-  protected get telefonoControl() {
+  get campoTelefono() {
     return this.formulario.controls.telefono;
   }
 
-  protected confirmarPedido(): void {
+  confirmarPedido(): void {
     this.errorCarritoVacio.set(false);
 
     if (this.carrito.estaVacio()) {
@@ -59,24 +59,21 @@ export class Pedido {
     }
 
     const { nombre, telefono } = this.formulario.getRawValue();
-    const codigoAleatorio = `MAL-${Math.floor(1000 + Math.random() * 9000)}`;
 
     this.pedidoConfirmado.set({
-      codigo: codigoAleatorio,
       cliente: {
         nombre: nombre.trim(),
         telefono: telefono.trim(),
       },
-      items: [...this.carrito.items()],
+      elementos: [...this.carrito.carrito()],
       total: this.carrito.total(),
-      fecha: new Date(),
     });
 
     this.carrito.vaciar();
     this.formulario.reset();
   }
 
-  protected nuevoPedido(): void {
+  nuevoPedido(): void {
     this.pedidoConfirmado.set(null);
     this.errorCarritoVacio.set(false);
   }

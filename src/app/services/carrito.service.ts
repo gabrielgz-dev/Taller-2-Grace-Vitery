@@ -1,57 +1,67 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { ItemCarrito, Sabor } from '../models/sabor.model';
+import { ElementoCarrito, Sabor } from '../models/sabor.model';
 
+// Servicio del carrito compartido entre todas las páginas
 @Injectable({
   providedIn: 'root',
 })
 export class CarritoService {
-  private readonly _items = signal<ItemCarrito[]>([]);
+  // Signal: lista de sabores elegidos con su cantidad
+  carrito = signal<ElementoCarrito[]>([]);
 
-  readonly items = this._items.asReadonly();
-
-  readonly cantidadTotal = computed(() =>
-    this._items().reduce((acumulado, item) => acumulado + item.cantidad, 0)
+  // Computed: cantidad total de porciones en el carrito
+  cantidadTotal = computed(() =>
+    this.carrito().reduce((suma, elemento) => suma + elemento.cantidad, 0)
   );
 
-  readonly total = computed(() =>
-    this._items().reduce((acumulado, item) => acumulado + item.sabor.precio * item.cantidad, 0)
+  // Computed: calcula el total a pagar cada vez que cambia el carrito
+  total = computed(() =>
+    this.carrito().reduce(
+      (suma, elemento) => suma + elemento.sabor.precio * elemento.cantidad,
+      0
+    )
   );
 
-  readonly estaVacio = computed(() => this._items().length === 0);
+  // Indica si el carrito está vacío
+  estaVacio = computed(() => this.carrito().length === 0);
 
+  // Suma 1 si el sabor ya existe, o lo agrega por primera vez
   agregar(sabor: Sabor): void {
-    this._items.update((actuales) => {
-      const existente = actuales.find((item) => item.sabor.id === sabor.id);
+    this.carrito.update((lista) => {
+      const existente = lista.find((elemento) => elemento.sabor.id === sabor.id);
       if (existente) {
-        return actuales.map((item) =>
-          item.sabor.id === sabor.id
-            ? { ...item, cantidad: item.cantidad + 1 }
-            : item
+        return lista.map((elemento) =>
+          elemento.sabor.id === sabor.id
+            ? { ...elemento, cantidad: elemento.cantidad + 1 }
+            : elemento
         );
       }
-      return [...actuales, { sabor, cantidad: 1 }];
+      return [...lista, { sabor, cantidad: 1 }];
     });
   }
 
-  decrementar(saborId: number): void {
-    this._items.update((actuales) =>
-      actuales
-        .map((item) =>
-          item.sabor.id === saborId
-            ? { ...item, cantidad: item.cantidad - 1 }
-            : item
+  // Resta 1 a la cantidad del sabor y lo quita si llega a 0
+  decrementar(idSabor: number): void {
+    this.carrito.update((lista) =>
+      lista
+        .map((elemento) =>
+          elemento.sabor.id === idSabor
+            ? { ...elemento, cantidad: elemento.cantidad - 1 }
+            : elemento
         )
-        .filter((item) => item.cantidad > 0)
+        .filter((elemento) => elemento.cantidad > 0)
     );
   }
 
-  quitar(saborId: number): void {
-    this._items.update((actuales) =>
-      actuales.filter((item) => item.sabor.id !== saborId)
+  // Quita un sabor completo del carrito
+  quitar(idSabor: number): void {
+    this.carrito.update((lista) =>
+      lista.filter((elemento) => elemento.sabor.id !== idSabor)
     );
   }
 
+  // Vacía todo el carrito
   vaciar(): void {
-    this._items.set([]);
+    this.carrito.set([]);
   }
 }

@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
+// Componente PiePagina: información general del local y la asignatura
 @Component({
   selector: 'app-pie-pagina',
-  imports: [RouterLink],
   templateUrl: './pie-pagina.html',
   styleUrl: './pie-pagina.css',
 })
 export class PiePagina {
-  protected readonly anioActual = new Date().getFullYear();
+  anioActual = new Date().getFullYear();
 }

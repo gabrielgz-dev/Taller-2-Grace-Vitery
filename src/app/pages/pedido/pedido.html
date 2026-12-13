@@ -1,120 +1,80 @@
-<section class="container pedido-pagina">
-  <header class="pedido-cabecera">
-    <h1>Tu Pedido</h1>
-    <p>Revisa los sabores en tu carrito e ingresa tus datos para confirmar.</p>
-  </header>
+<section>
+  <h2>Tu pedido</h2>
 
   @if (pedidoConfirmado(); as confirmado) {
-    <div class="confirmacion-card" role="status" aria-live="polite">
-      <div class="confirmacion-icono" aria-hidden="true">✓</div>
-      <h2>¡Pedido confirmado!</h2>
-      <p class="confirmacion-codigo">Orden <strong>{{ confirmado.codigo }}</strong></p>
-      <p class="confirmacion-saludo">
-        Gracias, <strong>{{ confirmado.cliente.nombre }}</strong>. Nos comunicaremos al
-        <strong>{{ confirmado.cliente.telefono }}</strong> cuando tus helados estén listos.
+    <div class="exito">
+      <h3>¡Pedido confirmado!</h3>
+      <p>
+        Gracias, <strong>{{ confirmado.cliente.nombre }}</strong>. Te contactaremos al
+        <strong>{{ confirmado.cliente.telefono }}</strong>.
       </p>
 
-      <div class="confirmacion-resumen">
-        <h3>Resumen de la orden</h3>
-        <ul>
-          @for (item of confirmado.items; track item.sabor.id) {
-            <li>
-              <span>{{ item.cantidad }} × {{ item.sabor.nombre }}</span>
-              <strong>
-                {{ item.sabor.precio * item.cantidad | currency: 'USD' : 'symbol' : '1.2-2' }}
-              </strong>
-            </li>
-          }
-        </ul>
-        <div class="confirmacion-total">
-          <span>Total pagado</span>
-          <strong>{{ confirmado.total | currency: 'USD' : 'symbol' : '1.2-2' }}</strong>
-        </div>
-        <small class="confirmacion-fecha">
-          Registrado el {{ confirmado.fecha | date: 'dd/MM/yyyy HH:mm' }}
-        </small>
-      </div>
+      <ul>
+        @for (elemento of confirmado.elementos; track elemento.sabor.id) {
+          <li>
+            {{ elemento.cantidad }} × {{ elemento.sabor.nombre }} —
+            {{ '$' + (elemento.sabor.precio * elemento.cantidad).toFixed(2) }}
+          </li>
+        }
+      </ul>
 
-      <div class="confirmacion-acciones">
-        <a routerLink="/carta" class="btn btn-accent" (click)="nuevoPedido()">
-          Hacer otro pedido
-        </a>
-        <a routerLink="/" class="btn btn-outline" (click)="nuevoPedido()">
-          Volver al inicio
-        </a>
-      </div>
+      <p><strong>Total: {{ '$' + confirmado.total.toFixed(2) }}</strong></p>
+
+      <a routerLink="/carta" class="enlace-volver" (click)="nuevoPedido()">
+        Volver a la carta
+      </a>
     </div>
   } @else {
-    <div class="pedido-layout">
-      <app-carrito />
+    <app-carrito />
 
-      <section class="formulario-card" aria-label="Datos del cliente">
-        <h2>Datos del cliente</h2>
-        <p class="formulario-subtitulo">
-          Completa tu nombre y teléfono de contacto para registrar tu orden.
-        </p>
+    <section class="caja">
+      <h3>Datos del cliente</h3>
 
-        @if (errorCarritoVacio()) {
-          <div class="alerta-error" role="alert">
-            Debes agregar al menos un sabor al carrito antes de confirmar tu pedido.
-          </div>
-        }
+      @if (errorCarritoVacio()) {
+        <p class="error">Agrega al menos un sabor al carrito antes de confirmar.</p>
+      }
 
-        <form [formGroup]="formulario" (ngSubmit)="confirmarPedido()" novalidate>
-          <div class="campo">
-            <label for="nombre">Nombre completo</label>
-            <input
-              id="nombre"
-              type="text"
-              formControlName="nombre"
-              placeholder="Ej. María Fernanda López"
-              [class.invalido]="nombreControl.invalid && (nombreControl.touched || nombreControl.dirty)"
-            />
-
-            @if (nombreControl.invalid && (nombreControl.touched || nombreControl.dirty)) {
-              <div class="mensajes-error" role="alert">
-                @if (nombreControl.hasError('required')) {
-                  <span>El nombre es obligatorio.</span>
-                } @else if (nombreControl.hasError('minlength')) {
-                  <span>Ingresa al menos 3 caracteres.</span>
-                } @else if (nombreControl.hasError('pattern')) {
-                  <span>Usa solo letras y espacios.</span>
-                }
-              </div>
+      <form [formGroup]="formulario" (ngSubmit)="confirmarPedido()" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre:</label>
+          <input
+            id="nombre"
+            type="text"
+            formControlName="nombre"
+            placeholder="Ej. María López"
+          />
+          @if (campoNombre.invalid && (campoNombre.touched || campoNombre.dirty)) {
+            @if (campoNombre.hasError('required')) {
+              <p class="error">El nombre es obligatorio.</p>
+            } @else if (campoNombre.hasError('minlength')) {
+              <p class="error">El nombre debe tener al menos 3 letras.</p>
+            } @else if (campoNombre.hasError('pattern')) {
+              <p class="error">Ingresa solo letras y espacios.</p>
             }
-          </div>
+          }
+        </div>
 
-          <div class="campo">
-            <label for="telefono">Teléfono de contacto</label>
-            <input
-              id="telefono"
-              type="tel"
-              formControlName="telefono"
-              placeholder="Ej. 0991234567"
-              inputmode="numeric"
-              [class.invalido]="telefonoControl.invalid && (telefonoControl.touched || telefonoControl.dirty)"
-            />
-
-            @if (telefonoControl.invalid && (telefonoControl.touched || telefonoControl.dirty)) {
-              <div class="mensajes-error" role="alert">
-                @if (telefonoControl.hasError('required')) {
-                  <span>El teléfono es obligatorio.</span>
-                } @else if (telefonoControl.hasError('pattern')) {
-                  <span>Ingresa un número válido de 7 a 10 dígitos (solo números).</span>
-                }
-              </div>
+        <div class="campo">
+          <label for="telefono">Teléfono:</label>
+          <input
+            id="telefono"
+            type="tel"
+            formControlName="telefono"
+            placeholder="Ej. 0991234567"
+          />
+          @if (campoTelefono.invalid && (campoTelefono.touched || campoTelefono.dirty)) {
+            @if (campoTelefono.hasError('required')) {
+              <p class="error">El teléfono es obligatorio.</p>
+            } @else if (campoTelefono.hasError('pattern')) {
+              <p class="error">Ingresa un teléfono válido de 7 a 10 dígitos.</p>
             }
-          </div>
+          }
+        </div>
 
-          <button
-            type="submit"
-            class="btn btn-primary btn-confirmar"
-            [disabled]="carrito.estaVacio()"
-          >
-            Confirmar pedido ({{ carrito.total() | currency: 'USD' : 'symbol' : '1.2-2' }})
-          </button>
-        </form>
-      </section>
-    </div>
+        <button type="submit" [disabled]="carrito.estaVacio()">
+          Confirmar pedido ({{ '$' + carrito.total().toFixed(2) }})
+        </button>
+      </form>
+    </section>
   }
 </section>

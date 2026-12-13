@@ -1,33 +1,6 @@
 <article class="tarjeta">
-  <div class="tarjeta-imagen-wrap">
-    <img [src]="imagen()" [alt]="'Helado artesanal de ' + nombre()" class="tarjeta-imagen" loading="lazy" />
-    @if (categoria()) {
-      <span class="tarjeta-categoria">{{ categoria() }}</span>
-    }
-  </div>
-
-  <div class="tarjeta-cuerpo">
-    <div class="tarjeta-cabecera">
-      <h3 class="tarjeta-titulo">{{ nombre() }}</h3>
-      <span class="tarjeta-precio">{{ precio() | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
-    </div>
-
-    @if (descripcion()) {
-      <p class="tarjeta-descripcion">{{ descripcion() }}</p>
-    }
-
-    <button
-      type="button"
-      class="btn tarjeta-boton"
-      [class.btn-accent]="!recienAgregado()"
-      [class.btn-agregado]="recienAgregado()"
-      (click)="onAgregar()"
-    >
-      @if (recienAgregado()) {
-        ✓ Agregado
-      } @else {
-        + Agregar
-      }
-    </button>
-  </div>
+  <img [src]="imagen()" [alt]="nombre()" class="tarjeta-imagen" />
+  <h3>{{ nombre() }}</h3>
+  <p class="precio">{{ '$' + precio().toFixed(2) }}</p>
+  <button type="button" (click)="agregar.emit()">Agregar</button>
 </article>

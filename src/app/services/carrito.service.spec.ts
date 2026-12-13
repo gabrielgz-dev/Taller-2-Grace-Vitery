@@ -3,47 +3,47 @@ import { CarritoService } from './carrito.service';
 import { Sabor } from '../models/sabor.model';
 
 describe('CarritoService', () => {
-  let service: CarritoService;
+  let servicio: CarritoService;
 
   const mora: Sabor = { id: 1, nombre: 'Mora', precio: 1.5, imagen: 'mora.jpg' };
   const chocolate: Sabor = { id: 3, nombre: 'Chocolate', precio: 2.0, imagen: 'chocolate.jpg' };
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(CarritoService);
+    servicio = TestBed.inject(CarritoService);
   });
 
   it('debe iniciar vacío con total 0', () => {
-    expect(service.estaVacio()).toBe(true);
-    expect(service.cantidadTotal()).toBe(0);
-    expect(service.total()).toBe(0);
+    expect(servicio.estaVacio()).toBe(true);
+    expect(servicio.cantidadTotal()).toBe(0);
+    expect(servicio.total()).toBe(0);
   });
 
   it('debe sumar cantidades y calcular el total con computed', () => {
-    service.agregar(mora);
-    service.agregar(mora);
-    service.agregar(chocolate);
+    servicio.agregar(mora);
+    servicio.agregar(mora);
+    servicio.agregar(chocolate);
 
-    expect(service.estaVacio()).toBe(false);
-    expect(service.cantidadTotal()).toBe(3);
-    expect(service.total()).toBe(5.0);
+    expect(servicio.estaVacio()).toBe(false);
+    expect(servicio.cantidadTotal()).toBe(3);
+    expect(servicio.total()).toBe(5.0);
   });
 
   it('debe decrementar y quitar productos correctamente', () => {
-    service.agregar(mora);
-    service.agregar(mora);
-    service.agregar(chocolate);
+    servicio.agregar(mora);
+    servicio.agregar(mora);
+    servicio.agregar(chocolate);
 
-    service.decrementar(mora.id);
-    expect(service.cantidadTotal()).toBe(2);
-    expect(service.total()).toBe(3.5);
+    servicio.decrementar(mora.id);
+    expect(servicio.cantidadTotal()).toBe(2);
+    expect(servicio.total()).toBe(3.5);
 
-    service.quitar(chocolate.id);
-    expect(service.cantidadTotal()).toBe(1);
-    expect(service.total()).toBe(1.5);
+    servicio.quitar(chocolate.id);
+    expect(servicio.cantidadTotal()).toBe(1);
+    expect(servicio.total()).toBe(1.5);
 
-    service.vaciar();
-    expect(service.estaVacio()).toBe(true);
-    expect(service.total()).toBe(0);
+    servicio.vaciar();
+    expect(servicio.estaVacio()).toBe(true);
+    expect(servicio.total()).toBe(0);
   });
 });

@@ -1,75 +1,47 @@
-<section class="carrito-panel" aria-label="Carrito de compras">
+<section class="carrito">
   <div class="carrito-cabecera">
-    <div>
-      <h2>Tu carrito</h2>
-      <p class="carrito-subtitulo">
-        @if (carrito.estaVacio()) {
-          Aún no has elegido sabores
-        } @else {
-          {{ carrito.cantidadTotal() }}
-          {{ carrito.cantidadTotal() === 1 ? 'porción seleccionada' : 'porciones seleccionadas' }}
-        }
-      </p>
-    </div>
-
+    <h2>Carrito</h2>
     @if (!carrito.estaVacio()) {
-      <button type="button" class="btn-limpiar" (click)="carrito.vaciar()">
+      <button type="button" class="boton-secundario" (click)="carrito.vaciar()">
         Vaciar
       </button>
     }
   </div>
 
   @if (carrito.estaVacio()) {
-    <div class="carrito-vacio">
-      <span class="carrito-vacio-icono" aria-hidden="true">🛒</span>
-      <p>Tu carrito está vacío. Explora nuestra carta artesanal y agrega tus sabores favoritos.</p>
-      @if (!mostrarBotonPedido()) {
-        <a routerLink="/carta" class="btn btn-outline">Ir a la carta</a>
-      }
-    </div>
+    <p class="vacio">Tu carrito está vacío. Agrega sabores desde la carta.</p>
   } @else {
-    <ul class="carrito-lista">
-      @for (item of carrito.items(); track item.sabor.id) {
-        <li class="carrito-item">
-          <img [src]="item.sabor.imagen" [alt]="item.sabor.nombre" class="item-miniatura" />
-
-          <div class="item-info">
-            <strong class="item-nombre">{{ item.sabor.nombre }}</strong>
-            <span class="item-unitario">
-              {{ item.sabor.precio | currency: 'USD' : 'symbol' : '1.2-2' }} c/u
+    <ul class="lista-carrito">
+      @for (elemento of carrito.carrito(); track elemento.sabor.id) {
+        <li class="fila-carrito">
+          <div class="dato-sabor">
+            <strong>{{ elemento.sabor.nombre }}</strong>
+            <span>
+              {{ '$' + elemento.sabor.precio.toFixed(2) }} × {{ elemento.cantidad }} =
+              <strong>{{ '$' + (elemento.sabor.precio * elemento.cantidad).toFixed(2) }}</strong>
             </span>
           </div>
 
-          <div class="item-controles">
-            <div class="cantidad-grupo" aria-label="Cantidad">
-              <button
-                type="button"
-                class="btn-qty"
-                (click)="carrito.decrementar(item.sabor.id)"
-                [attr.aria-label]="'Disminuir cantidad de ' + item.sabor.nombre"
-              >
-                −
-              </button>
-              <span class="cantidad-valor">{{ item.cantidad }}</span>
-              <button
-                type="button"
-                class="btn-qty"
-                (click)="carrito.agregar(item.sabor)"
-                [attr.aria-label]="'Aumentar cantidad de ' + item.sabor.nombre"
-              >
-                +
-              </button>
-            </div>
-
-            <span class="item-subtotal">
-              {{ item.sabor.precio * item.cantidad | currency: 'USD' : 'symbol' : '1.2-2' }}
-            </span>
-
+          <div class="acciones">
             <button
               type="button"
-              class="btn-quitar"
-              (click)="carrito.quitar(item.sabor.id)"
-              [attr.aria-label]="'Quitar ' + item.sabor.nombre + ' del carrito'"
+              (click)="carrito.decrementar(elemento.sabor.id)"
+              [attr.aria-label]="'Restar uno de ' + elemento.sabor.nombre"
+            >
+              -
+            </button>
+            <span class="cantidad">{{ elemento.cantidad }}</span>
+            <button
+              type="button"
+              (click)="carrito.agregar(elemento.sabor)"
+              [attr.aria-label]="'Sumar uno de ' + elemento.sabor.nombre"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              class="boton-quitar"
+              (click)="carrito.quitar(elemento.sabor.id)"
             >
               Quitar
             </button>
@@ -78,18 +50,10 @@
       }
     </ul>
 
-    <div class="carrito-resumen">
-      <div class="resumen-fila">
-        <span>Total del pedido</span>
-        <strong class="resumen-total">
-          {{ carrito.total() | currency: 'USD' : 'symbol' : '1.2-2' }}
-        </strong>
-      </div>
-
-      @if (mostrarBotonPedido()) {
-        <a routerLink="/pedido" class="btn btn-primary btn-ir-pedido">
-          Ir a confirmar pedido →
-        </a>
+    <div class="resumen-total">
+      <h3>Total: {{ '$' + carrito.total().toFixed(2) }}</h3>
+      @if (mostrarEnlacePedido()) {
+        <a routerLink="/pedido" class="enlace-pedido">Ir a confirmar pedido →</a>
       }
     </div>
   }
