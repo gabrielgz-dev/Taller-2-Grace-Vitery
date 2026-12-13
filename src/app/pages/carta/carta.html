@@ -1,0 +1,59 @@
+<section class="container carta-pagina">
+  <header class="carta-cabecera">
+    <div>
+      <h1>Carta de Sabores</h1>
+      <p>Selecciona tus helados artesanales favoritos y agrégalos a tu carrito.</p>
+    </div>
+
+    @if (!cargando() && !error() && categorias().length > 1) {
+      <div class="filtros" role="group" aria-label="Filtrar por categoría">
+        @for (cat of categorias(); track cat) {
+          <button
+            type="button"
+            class="filtro-chip"
+            [class.activo]="categoriaActiva() === cat"
+            (click)="seleccionarCategoria(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+    }
+  </header>
+
+  @if (cargando()) {
+    <div class="estado-caja" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="estado-texto">Cargando...</p>
+    </div>
+  } @else if (error()) {
+    <div class="estado-caja estado-error" role="alert">
+      <p class="estado-texto">No se pudo cargar la carta</p>
+      <p class="estado-detalle">
+        Verifica tu conexión o intenta recargar los sabores disponibles.
+      </p>
+      <button type="button" class="btn btn-primary" (click)="cargarCarta()">
+        Reintentar
+      </button>
+    </div>
+  } @else {
+    <div class="carta-layout">
+      <div class="sabores-grid">
+        @for (sabor of saboresFiltrados(); track sabor.id) {
+          <app-tarjeta-sabor
+            [nombre]="sabor.nombre"
+            [precio]="sabor.precio"
+            [imagen]="sabor.imagen"
+            [descripcion]="sabor.descripcion ?? ''"
+            [categoria]="sabor.categoria ?? ''"
+            (agregar)="agregarAlCarrito(sabor)"
+          />
+        }
+      </div>
+
+      <aside class="carta-sidebar">
+        <app-carrito [mostrarBotonPedido]="true" />
+      </aside>
+    </div>
+  }
+</section>
