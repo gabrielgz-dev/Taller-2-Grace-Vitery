@@ -6,10 +6,9 @@ La aplicación permite navegar entre **Inicio**, **Carta** y **Pedido** sin reca
 
 ---
 
-## Integrantes
+## Integrante
 
-- **Gabriel García**
-- *[Completar con el nombre del segundo integrante]*
+- **Jonathan Gabriel García Zambrano**
 
 ---
 
@@ -70,6 +69,6 @@ Luego abrir en el navegador: `http://localhost:4200`
 | Pedir datos a la API | `fetch` en `useEffect` | servicio con `HttpClient` |
 | Varias páginas (SPA) | React Router, `NavLink` | `app.routes.ts`, `routerLink`, `<router-outlet>` |
 
-### ¿Cuál elegiríamos para un proyecto real y por qué?
+### ¿Cuál elegiría para un proyecto real y por qué?
 
-Para un proyecto real de tamaño mediano o grande en equipo, elegiríamos **Angular**, porque ya incluye de forma oficial el enrutador, `HttpClient`, formularios reactivos con validaciones, inyección de dependencias y `signal()`/`computed()` con una estructura ordenada y tipada en TypeScript. En cambio, para prototipos rápidos o interfaces pequeñas donde se prefiera armar el proyecto con pocas piezas y mayor libertad, elegiríamos **React con Vite** por su menor configuración inicial.
+Para un proyecto real de tamaño mediano o grande en equipo, elegiría **Angular**, porque ya incluye de forma oficial el enrutador, `HttpClient`, formularios reactivos con validaciones, inyección de dependencias y `signal()`/`computed()` con una estructura ordenada y tipada en TypeScript. En cambio, para prototipos rápidos o interfaces pequeñas donde se prefiera armar el proyecto con pocas piezas y mayor libertad, elegiría **React con Vite** por su menor configuración inicial.
